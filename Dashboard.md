@@ -47,7 +47,7 @@ The session runs until the protocol's timeline finishes or *Stop Session* is cli
 
 ### Protocols
 
-Click *New Protocol* to create a protocol, or *Edit Protocol* to change the loaded one. Protocol checks, editor behavior, and saving are in [Protocols](protocols). The file format is in [shared/README.md](shared#protocol-files). In the editor:
+Click *New Protocol* to create a protocol, or *Edit Protocol* to change the loaded one. Protocol checks, editor behavior, and saving are in [Protocols](protocols). The file format is in [shared/README.md](shared-definitions#protocol-files). In the editor:
 
 * *Add Trial* adds an interval or a training stage after the selected item.
 * Selecting an item allows changing its description or repeat count, moving it, or removing it.
@@ -114,13 +114,13 @@ To receive a new message type from the device:
 2. In `preload.js`, add a subscription function, for example `onDeviceExample: (callback) => subscribe("device-example", callback)`.
 3. In `types/index.d.ts`, add the payload type and the function to `DashboardAPI`.
 4. In a component, subscribe in a `useEffect` and return the unsubscribe function it gives back.
-5. Document the message in [shared/README.md](shared).
+5. Document the message in [shared/README.md](shared-definitions).
 
 Messages with an unknown `type` are logged and ignored. Messages that fail their schema are logged with the reason and ignored.
 
 ### Adding a Device Command
 
-Commands are sent with `window.dashboardAPI.deviceCommand(device, { command: "<name>", ... })`. Add the command to `DeviceCommand` in `types/index.d.ts`, to [shared/commands.json](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/shared/commands.json), and to [shared/README.md](shared). The device must also handle it (see [device/README.md](device#dashboard-commands)).
+Commands are sent with `window.dashboardAPI.deviceCommand(device, { command: "<name>", ... })`. Add the command to `DeviceCommand` in `types/index.d.ts`, to [shared/commands.json](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/shared/commands.json), and to [shared/README.md](shared-definitions). The device must also handle it (see [device/README.md](device#dashboard-commands)).
 
 ### Adding a Hardware Test
 
