@@ -1,0 +1,109 @@
+The dashboard application in `dashboard/`. Usage and extension points are in [dashboard/README.md](dashboard), protocol handling in [Protocols](protocols), data sync in [Data](data#data-sync), and building in [Building and Releasing](building-and-releasing).
+
+## Processes
+
+| File | Process | Responsibility |
+| --- | --- | --- |
+| `main.js` | Electron main | WebSocket connections, message validation, data sync, file dialogs, settings and device list storage |
+| `preload.js` | Preload | Exposes `window.dashboardAPI` through `contextBridge` |
+| `src/` | Renderer | React UI with Blueprint components |
+
+The window uses `contextIsolation: true` and `nodeIntegration: false`. In development (`NODE_ENV=development`) it loads `http://localhost:5173` with developer tools open. Otherwise it loads `dist/index.html`. The window title includes the dashboard version.
+
+### IPC
+
+Commands from the renderer use `ipcRenderer.send` (connect, disconnect, device commands) or `ipcRenderer.invoke` (data sync, file dialogs, settings, device list). Device events reach the renderer on these channels, each exposed as a subscription function that returns an unsubscribe function:
+
+| Channel | Source |
+| --- | --- |
+| `device-update` | Connection opened, closed, or failed |
+| `device-info` | `device_info` |
+| `device-log` | `log` |
+| `device-test-state` | `test_state` |
+| `device-input-state` | `input_state` |
+| `device-session-state` | `session_state`, with `received_at` added on arrival |
+| `device-trial-record` | `trial_record`, with `events` and the trials table columns used by the statistics plots (`trialNum`, `trialType`, `intervals_0`, `intervals_1`, `stimOn_times`, `response_times`, `feedbackType`, `choice`, `cueSide`, `rewardValveTime`, `interrupted`) |
+
+`main.js` validates `input_event` messages and does not forward them to the renderer.
+
+`plotSave` shows a save dialog for a plot image and writes the PNG. The dialog starts in the session's folder under the data directory. The folder is not created.
+
+The full API is typed as `DashboardAPI` in `types/index.d.ts`.
+
+## Interface
+
+| Component | Function |
+| --- | --- |
+| `App.tsx` | Device list, *Device Information* panel, Connect/Disconnect/Sync Data buttons, one tab per device. Holds all device state. |
+| `DeviceEditDialog` | Add, edit, or remove a device |
+| `DisplaySettingsDialog` | Edit a device's [display settings](stimuli#display-settings) |
+| `SettingsDialog` | Data, protocol, and devices directories |
+| `DeviceTab` | Session controls, Input Status, Test Status, Session Statistics, and Console for one device. Holds the current session's trial records. |
+| `StatisticsDialog` | The eight session plots, drawn with Chart.js. Measures are computed in `src/lib/statistics.ts`. |
+| `ProtocolLoadDialog` | Read-only review of a protocol file before it is loaded |
+| `ProtocolEditDialog` | Create or edit a protocol |
+| `ProtocolTimeline`, `ProtocolParameterList` | Timeline and parameter views shared by both protocol dialogs |
+| `StatusIndicator`, `ErrorCallout`, `EmptyState` | Shared display components |
+
+## Devices
+
+A device entry is an `id` (a random UUID), a `name`, `network.host` and `network.port`, and optional `displaySettings`. Connection status and device information are runtime state and are not stored.
+
+* `network.host` is a hostname, such as `bbox-1.local`, or an IPv4 address: dot-separated labels of letters, digits, and `-`, each 1 to 63 characters and not starting or ending with `-`. The port is 1 to 65535.
+* Two entries cannot share an address and port. Addresses are compared ignoring case, and `localhost` and `127.0.0.1` are treated as the same.
+* A device can be edited or removed only while disconnected.
+
+### Connection
+
+Status is `disconnected`, `connecting`, `connected`, or `disconnecting`. Connecting to a device that already has a socket closes the old socket first. Connection errors and successful connections are shown as notifications.
+
+* A connection that does not open within 5 seconds fails.
+* While connected, the dashboard pings the device every 5 seconds. A connection with no reply before the next ping is closed with the error *Device stopped responding*.
+* *Disconnect* destroys the socket if the device has not completed the close within 5 seconds.
+
+## Statistics
+
+![The Statistics dialog, showing the Trial Outcomes, Trial Rate and Rewards, Lick Events, and Lever Press Events plots. The event plots shade each inter-trial interval grey.](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/raw/main/dashboard-statistics.png)
+
+The *Statistics* dialog plots the session from the device's `trial_record` messages. The device sends raw data, and the dashboard computes every measure. Above the plots, it shows the number of training trials plotted, the number of rewarded trials and the total reward valve time, the number of latest trials shown in the event plots, and the session's state: a pulsing green icon and *Running* while the device is connected and running the session, or a red icon and *Stopped* otherwise.
+
+* Training trials are plotted, sorted by trial number and numbered from 1. Interval trials appear only in the event plots and in the reward count.
+* A trial is correct when `feedbackType` is 1. Every other training trial is an error, including one with no response and one interrupted by the session ending.
+* Each training trial has one outcome: *Correct* (`feedbackType` 1), otherwise *Interrupted* (`interrupted`), otherwise *Wrong Choice* (`choice` −1 or 1), otherwise *No Response*.
+* A trial is rewarded when its `rewardValveTime` is above 0.
+* Reaction time is `response_times − stimOn_times`. A trial without a response has no reaction time and is left out of the reaction time plots.
+* Colors: grey for every trial, blue for a left cue, orange for a right cue (`cueSide`).
+
+| Plot | Contents |
+| --- | --- |
+| Accuracy by Trial | Accuracy over every trial up to and including each trial: a grey line, with a dot per trial colored by cue side. A violet line shows accuracy over the latest 20 trials. |
+| Averaged Accuracy | Accuracy over every trial, left-cue trials, and right-cue trials |
+| Reaction Time by Trial | Each trial's reaction time. A grey line, with a dot per trial colored by cue side. |
+| Averaged Reaction Time | Mean reaction time over every trial, left-cue trials, and right-cue trials |
+| Trial Outcomes | The number of trials with each outcome, stacked, for every trial, left-cue trials, and right-cue trials |
+| Trial Rate and Rewards | Against minutes from session start: training trials per minute over the last 5 minutes (or since session start, if shorter) at the end of each trial, and the running number of rewarded trials on the right axis |
+| Lick Events | One row per trial, the earliest shown at the top. A black tick per `nose_poke_on`, in seconds from stimulus onset (a dashed line). |
+| Lever Press Events | As *Lick Events*, with a blue tick per `left_lever_on` and an orange tick per `right_lever_on` |
+
+The event plots show the latest 5, 10 (the default), or 20 trials, or all of them, chosen above the plots. Rows keep their trial numbers. When the trial after a training trial is an interval, the interval's events are included in the training trial's row and the interval's time is shaded grey. The plots run from 0.5 s before stimulus onset to the end of the longest trial shown, including its interval, or to at least 1 s. Trials without stimulus onset have empty rows. Trial axes show whole trial numbers only. The plots update as each trial record arrives.
+
+The records are kept by `trialNum`, so records replayed on connection replace rather than duplicate. They are kept across reconnections and replaced when `session_state` reports a different, non-empty `session_path`. A device that restarted reports an empty path, and the last session's plots are kept.
+
+Each plot's *Save Plot* button is always enabled and saves the plot as currently shown. The image is a PNG named `<subject>_<date>_<number>_<plot>.png`.
+
+## Stored Files
+
+| File | Location | Notes |
+| --- | --- | --- |
+| `settings.json` | Electron `userData` folder | `dataDirectory`, `protocolDirectory`, `devicesDirectory`, all absolute paths. Missing keys take their defaults. Re-read on every use. |
+| `devices.json` | `devicesDirectory` | `{ "devices": [{ id, name, network: { host, port }, displaySettings }] }`. Without `displaySettings`, the defaults are used. |
+| Protocol files | `protocolDirectory` by default | Any location can be chosen in the file dialogs |
+| Synced data | `dataDirectory` | Same layout as the device's data root |
+
+Defaults for the three directories are in [dashboard/README.md](dashboard#settings).
+
+* `settings.json` and `devices.json` are written to a `.tmp` file and then renamed into place.
+* If either file fails to parse or validate, it is renamed with an `.invalid-<timestamp>` suffix and the defaults (or an empty device list) are used.
+* Changing `devicesDirectory` is refused while any device is connected. Otherwise the current `devices.json` is copied to the new directory unless one already exists there, and the device list is reloaded from the new location. The old copy is left in place.
+* *Reset to Defaults* restores the default directories, except `devicesDirectory` while it is locked.
+* The protocol directory is created when a protocol dialog opens, if it does not exist.
