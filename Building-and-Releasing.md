@@ -1,5 +1,3 @@
-# Building and Releasing
-
 Building the device and the dashboard from source, running them together for development, versions, checks, and publishing a release. Installing release builds is in [Setup and Operation](setup-and-operation).
 
 ## Supported Platforms
