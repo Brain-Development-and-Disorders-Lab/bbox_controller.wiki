@@ -87,9 +87,9 @@ Commands from the dashboard are handled in `Application::handleMessage()` in [sr
 
 1. Add a branch for the command name in `handleMessage()`.
 2. Add the command name to [shared/commands.json](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/shared/commands.json).
-3. Document the command and any reply in [shared/README.md](shared).
+3. Document the command and any reply in [shared/README.md](shared-definitions).
 
-Hardware tests are added to `kTests` in [src/diagnostics/test_runner.cpp](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/device/src/diagnostics/test_runner.cpp), with the outputs to switch on or the inputs to wait for, and to `TEST_COMMANDS` in [shared/commands.json](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/shared/commands.json). Test behavior is described in [shared/README.md](shared#dashboard-to-device).
+Hardware tests are added to `kTests` in [src/diagnostics/test_runner.cpp](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/device/src/diagnostics/test_runner.cpp), with the outputs to switch on or the inputs to wait for, and to `TEST_COMMANDS` in [shared/commands.json](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/shared/commands.json). Test behavior is described in [shared/README.md](shared-definitions#dashboard-to-device).
 
 ### Messages to the Dashboard
 
