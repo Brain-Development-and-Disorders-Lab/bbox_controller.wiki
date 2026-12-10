@@ -20,4 +20,4 @@
 * [Stimuli](stimuli)
 * [Protocols](protocols)
 * [Data](data)
-* [Messages and Protocol Files](shared)
+* [Messages and Protocol Files](shared-definitions)
