@@ -26,4 +26,4 @@
 | [Stimuli](stimuli) | Display settings, gratings, the display test |
 | [Protocols](protocols) | Protocol validation, loading, editing, and saving |
 | [Data](data) | Session data files and data sync |
-| [shared/README.md](shared) | WebSocket messages and the protocol file format |
+| [shared/README.md](shared-definitions) | WebSocket messages and the protocol file format |
