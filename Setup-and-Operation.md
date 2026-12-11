@@ -1,4 +1,4 @@
-Setting up a behavior box and a dashboard computer, checking the hardware, and running sessions. These steps use release builds on Raspberry Pi OS Trixie. Release builds do not run on Raspberry Pi OS Bookworm. On Bookworm, build the device as described in [Building and Releasing](Building-and-Releasing#raspberry-pi-os-bookworm) in place of step 1.3 and [Install the Device](#2-install-the-device). Building from source is also covered there.
+Setting up a behavior box and a dashboard computer, checking the hardware, and running sessions. These steps use release builds on Raspberry Pi OS Trixie or Bookworm. `<os>` below is `trixie` or `bookworm`, matching the Pi. Building from source is covered in [Building and Releasing](building-and-releasing.md).
 
 The device is started by hand from a terminal on the Pi. It does not start on boot.
 
@@ -17,12 +17,17 @@ The device is started by hand from a terminal on the Pi. It does not start on bo
 
 ## 1. Prepare the Pi
 
-1. Flash **Raspberry Pi OS (64-bit), Trixie, with desktop** to the microSD card with Raspberry Pi Imager. Set a hostname that identifies the box, for example `bbox-room2-box1`. It must be letters, digits, and `-`, and is how the dashboard finds the box. It can be changed later with `sudo raspi-config`.
+1. Flash **Raspberry Pi OS (64-bit), Trixie, with desktop** (or Bookworm) to the microSD card with Raspberry Pi Imager. Set a hostname that identifies the box, for example `bbox-room2-box1`. It must be letters, digits, and `-`, and is how the dashboard finds the box. It can be changed later with `sudo raspi-config`.
 2. Boot the Pi, complete the first-boot setup, and connect it to the internet.
-3. Update the system and install the libraries the device needs:
+3. Update the system:
 
    ```bash
    sudo apt update && sudo apt full-upgrade
+   ```
+
+   On Trixie, also install the libraries the device needs. The Bookworm release build includes them.
+
+   ```bash
    sudo apt install libsdl3-0 libsdl3-ttf0 libgpiod3
    ```
 
@@ -31,16 +36,16 @@ The device is started by hand from a terminal on the Pi. It does not start on bo
 
 ## 2. Install the Device
 
-1. Download `bbox-device-<version>-pi-arm64.tar.gz` and `SHA256SUMS.txt` from the [releases page](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/releases) to the Pi's home folder.
+1. Download `bbox-device-<version>-pi-<os>-arm64.tar.gz` and `SHA256SUMS.txt` from the [releases page](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/releases) to the Pi's home folder.
 2. Check the download and extract it:
 
    ```bash
    cd ~
    sha256sum -c --ignore-missing SHA256SUMS.txt
-   tar -xzf bbox-device-<version>-pi-arm64.tar.gz
+   tar -xzf bbox-device-<version>-pi-<os>-arm64.tar.gz
    ```
 
-   `sha256sum` prints `OK` for the file. The device is in `~/bbox-device-<version>-pi-arm64/`.
+   `sha256sum` prints `OK` for the file. The device is in `~/bbox-device-<version>-pi-<os>-arm64/`.
 
 ## 3. Connect the Pi to the Lab Router
 
@@ -58,7 +63,7 @@ Download the installer for the dashboard computer from the [releases page](https
 On the Pi, with the displays connected, open a terminal and run:
 
 ```bash
-cd ~/bbox-device-<version>-pi-arm64
+cd ~/bbox-device-<version>-pi-<os>-arm64
 ./behavior_box_device
 ```
 
@@ -83,13 +88,13 @@ Do this after installing a box, after any wiring change, and after updating the 
 
 1. **Idle state.** With nothing touching the box, every row of *Input Status* is inactive. A row that is active while idle has the wrong polarity. See [Wiring](#wiring).
 2. **Water valve.** Set the duration next to *Test Water Delivery* to `100` ms and run it. Check the valve opens briefly, then increase the duration to measure flow. The valve stays open for the full duration.
-3. **Outputs.** Run *Test Lever Lights*, *Test Nose Light*, and *Test Displays*. Each switches on for the duration entered (default 1000 ms), and its indicator turns green when the duration ends. The indicator turns green whether or not the hardware responded. Watch the box to confirm each output. *Test Displays* shows a [test grating](Stimuli#display-test) on each display, using the values in *Display Settings*.
+3. **Outputs.** Run *Test Lever Lights*, *Test Nose Light*, and *Test Displays*. Each switches on for the duration entered (default 1000 ms), and its indicator turns green when the duration ends. The indicator turns green whether or not the hardware responded. Watch the box to confirm each output. *Test Displays* shows a [test grating](stimuli.md#display-test) on each display, using the values in *Display Settings*.
 4. **Inputs.** Run *Test Levers* and press each lever within 10 seconds. Run *Test IR* and break the nose poke beam within 10 seconds. Each indicator turns green when the inputs are seen, or red after 10 seconds without them. *Input Status* also shows each press as it happens.
 
 ## 8. Run a Session
 
 1. Enter the subject.
-2. Click *Choose a protocol file...*, select a protocol, check it, and click *Confirm*. Protocols are created with *New Protocol* (see [Protocols](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/dashboard/README.md#protocols)).
+2. Click *Choose a protocol file...*, select a protocol, check it, and click *Confirm*. Protocols are created with *New Protocol* (see [Protocols](../dashboard/README.md#protocols)).
 3. Click *Start Session*. The tab icon pulses green, and *Session Statistics* updates as trials run.
 4. Click *Statistics* to view the session's plots.
 5. The session ends when the session duration passes or *Stop Session* is clicked.
@@ -98,7 +103,7 @@ The session is saved on the Pi one trial at a time. If the dashboard disconnects
 
 ## 9. Copy the Data
 
-While connected, click *Sync Data*. Files the dashboard computer does not already have are copied into its data directory (`Documents/Behavior Box/Data` by default). Behavior is described in [Data Sync](Data#data-sync), and the files in [Data](Data).
+While connected, click *Sync Data*. Files the dashboard computer does not already have are copied into its data directory (`Documents/Behavior Box/Data` by default). Behavior is described in [Data Sync](data.md#data-sync), and the files in [Data](data.md).
 
 ## 10. Shut Down
 
@@ -122,11 +127,11 @@ The boxes and the dashboard computer share one dedicated lab router. Each Pi is 
 2. Download and extract the new release as in [Install the Device](#2-install-the-device). Each version extracts to its own folder, and session data in `~/bbox_data` is not affected.
 3. Start the device from the new folder, then check the hardware again (step 7).
 
-The dashboard and device versions must match. The dashboard shows the device's version under *Device Information*.
+The dashboard and device versions must match: update both to the same release. The dashboard shows the device's version under *Device Information*, and does not start sessions while the versions differ.
 
 ## Wiring
 
-Pins use BCM numbering. Every input has the Pi's internal pull-up resistor enabled and is [debounced](Device-Architecture#input-debounce).
+Pins use BCM numbering. Every input has the Pi's internal pull-up resistor enabled and is [debounced](device-architecture.md#input-debounce).
 
 | BCM pin | Channel | Active when |
 | --- | --- | --- |
@@ -138,7 +143,7 @@ Pins use BCM numbering. Every input has the Pi's internal pull-up resistor enabl
 | 27 | Nose light (output) | High |
 | 25 | Water valve (output) | High |
 
-The pins and polarity are set in [device/src/hardware/pins.h](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/device/src/hardware/pins.h). Release builds use the values above. To change a polarity, flip that channel's `activeLow` and rebuild the device ([Building and Releasing](Building-and-Releasing#device)).
+The pins and polarity are set in [device/src/hardware/pins.h](../device/src/hardware/pins.h). Release builds use the values above. To change a polarity, flip that channel's `activeLow` and rebuild the device ([Building and Releasing](building-and-releasing.md#device)).
 
 ## Problems
 
@@ -146,7 +151,7 @@ The pins and polarity are set in [device/src/hardware/pins.h](https://github.com
 | --- | --- |
 | `[GPIO] Unable to claim the GPIO pins`, and the device exits | The user is not in the `gpio` group, or another process holds a pin. `gpioinfo` lists each pin's consumer. |
 | `[GPIO] /dev/gpiochip0 is "...", not "pinctrl-rp1"` | The Pi is not a Raspberry Pi 5, or its kernel numbers the header chip differently. `gpiodetect` lists the chips. Update the OS. |
-| `error while loading shared libraries` | A library from step 1.3 is not installed. |
+| `error while loading shared libraries` | On Trixie, a library from step 1.3 is not installed. On Bookworm, `lib/` is missing from the device folder. |
 | The dashboard shows *Connection Error* | The dashboard computer is not on the lab router's network, the device is not running, or the address is wrong. If `<hostname>.local` does not connect, try the IP address shown on the displays. |
 
-Other device messages are listed in [device/README.md](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/device/README.md#troubleshooting) and dashboard problems in [dashboard/README.md](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/dashboard/README.md#troubleshooting).
+Other device messages are listed in [device/README.md](../device/README.md#troubleshooting) and dashboard problems in [dashboard/README.md](../dashboard/README.md#troubleshooting).
