@@ -1,4 +1,4 @@
-Setting up a behavior box and a dashboard computer, checking the hardware, and running sessions. These steps use release builds on Raspberry Pi OS Trixie. Release builds do not run on Raspberry Pi OS Bookworm. On Bookworm, build the device as described in [Building and Releasing](building-and-releasing#raspberry-pi-os-bookworm) in place of step 1.3 and [Install the Device](#2-install-the-device). Building from source is also covered there.
+Setting up a behavior box and a dashboard computer, checking the hardware, and running sessions. These steps use release builds on Raspberry Pi OS Trixie. Release builds do not run on Raspberry Pi OS Bookworm. On Bookworm, build the device as described in [Building and Releasing](Building-and-Releasing#raspberry-pi-os-bookworm) in place of step 1.3 and [Install the Device](#2-install-the-device). Building from source is also covered there.
 
 The device is started by hand from a terminal on the Pi. It does not start on boot.
 
@@ -83,22 +83,22 @@ Do this after installing a box, after any wiring change, and after updating the 
 
 1. **Idle state.** With nothing touching the box, every row of *Input Status* is inactive. A row that is active while idle has the wrong polarity. See [Wiring](#wiring).
 2. **Water valve.** Set the duration next to *Test Water Delivery* to `100` ms and run it. Check the valve opens briefly, then increase the duration to measure flow. The valve stays open for the full duration.
-3. **Outputs.** Run *Test Lever Lights*, *Test Nose Light*, and *Test Displays*. Each switches on for the duration entered (default 1000 ms), and its indicator turns green when the duration ends. The indicator turns green whether or not the hardware responded. Watch the box to confirm each output. *Test Displays* shows a [test grating](stimuli#display-test) on each display, using the values in *Display Settings*.
+3. **Outputs.** Run *Test Lever Lights*, *Test Nose Light*, and *Test Displays*. Each switches on for the duration entered (default 1000 ms), and its indicator turns green when the duration ends. The indicator turns green whether or not the hardware responded. Watch the box to confirm each output. *Test Displays* shows a [test grating](Stimuli#display-test) on each display, using the values in *Display Settings*.
 4. **Inputs.** Run *Test Levers* and press each lever within 10 seconds. Run *Test IR* and break the nose poke beam within 10 seconds. Each indicator turns green when the inputs are seen, or red after 10 seconds without them. *Input Status* also shows each press as it happens.
 
 ## 8. Run a Session
 
 1. Enter the subject.
-2. Click *Choose a protocol file...*, select a protocol, check it, and click *Confirm*. Protocols are created with *New Protocol* (see [Protocols](dashboard#protocols)).
+2. Click *Choose a protocol file...*, select a protocol, check it, and click *Confirm*. Protocols are created with *New Protocol* (see [Protocols](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/dashboard/README.md#protocols)).
 3. Click *Start Session*. The tab icon pulses green, and *Session Statistics* updates as trials run.
 4. Click *Statistics* to view the session's plots.
-5. The session ends when the protocol's timeline finishes, the session duration passes, or *Stop Session* is clicked.
+5. The session ends when the session duration passes or *Stop Session* is clicked.
 
 The session is saved on the Pi one trial at a time. If the dashboard disconnects, the session continues. Reconnect to see its progress.
 
 ## 9. Copy the Data
 
-While connected, click *Sync Data*. Files the dashboard computer does not already have are copied into its data directory (`Documents/Behavior Box/Data` by default). Behavior is described in [Data Sync](data#data-sync), and the files in [Data](data).
+While connected, click *Sync Data*. Files the dashboard computer does not already have are copied into its data directory (`Documents/Behavior Box/Data` by default). Behavior is described in [Data Sync](Data#data-sync), and the files in [Data](Data).
 
 ## 10. Shut Down
 
@@ -126,7 +126,7 @@ The dashboard and device versions must match. The dashboard shows the device's v
 
 ## Wiring
 
-Pins use BCM numbering. Every input has the Pi's internal pull-up resistor enabled and is [debounced](device-architecture#input-debounce).
+Pins use BCM numbering. Every input has the Pi's internal pull-up resistor enabled and is [debounced](Device-Architecture#input-debounce).
 
 | BCM pin | Channel | Active when |
 | --- | --- | --- |
@@ -138,7 +138,7 @@ Pins use BCM numbering. Every input has the Pi's internal pull-up resistor enabl
 | 27 | Nose light (output) | High |
 | 25 | Water valve (output) | High |
 
-The pins and polarity are set in [device/src/hardware/pins.h](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/device/src/hardware/pins.h). Release builds use the values above. To change a polarity, flip that channel's `activeLow` and rebuild the device ([Building and Releasing](building-and-releasing#device)).
+The pins and polarity are set in [device/src/hardware/pins.h](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/device/src/hardware/pins.h). Release builds use the values above. To change a polarity, flip that channel's `activeLow` and rebuild the device ([Building and Releasing](Building-and-Releasing#device)).
 
 ## Problems
 
@@ -149,4 +149,4 @@ The pins and polarity are set in [device/src/hardware/pins.h](https://github.com
 | `error while loading shared libraries` | A library from step 1.3 is not installed. |
 | The dashboard shows *Connection Error* | The dashboard computer is not on the lab router's network, the device is not running, or the address is wrong. If `<hostname>.local` does not connect, try the IP address shown on the displays. |
 
-Other device messages are listed in [device/README.md](device#troubleshooting) and dashboard problems in [dashboard/README.md](dashboard#troubleshooting).
+Other device messages are listed in [device/README.md](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/device/README.md#troubleshooting) and dashboard problems in [dashboard/README.md](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/dashboard/README.md#troubleshooting).
