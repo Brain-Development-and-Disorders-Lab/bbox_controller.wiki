@@ -1,23 +1,16 @@
-**[Home](Home)**
+**[[Home]]**
 
 **Setup and Operation**
-
-* [Setup and Operation](setup-and-operation)
-* [Dashboard](dashboard)
-* [Device](device)
+* [[Setup and Operation]]
 
 **Building and Developing**
-
-* [Building and Releasing](building-and-releasing)
-* [Trials](trials)
+* [[Building and Releasing]]
 
 **Reference**
-
-* [System Architecture](system-architecture)
-* [Device Architecture](device-architecture)
-* [Dashboard Architecture](dashboard-architecture)
-* [Sessions and Trials](sessions-and-trials)
-* [Stimuli](stimuli)
-* [Protocols](protocols)
-* [Data](data)
-* [Messages and Protocol Files](shared-definitions)
+* [[Architecture]]
+* [[Device Architecture]]
+* [[Dashboard Architecture]]
+* [[Sessions and Trials]]
+* [[Stimuli]]
+* [[Protocols]]
+* [[Data]]
