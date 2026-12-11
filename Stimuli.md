@@ -25,7 +25,7 @@ Display settings are edited in the *Display Settings* dialog, opened from the de
 * The eye distance is measured from the eye, perpendicular to the display's center.
 * The radius plus the border must fit on the display: at most `atan(display height / 2 / eye_distance_cm) - border_width_deg`.
 * The dialog shows each display's pixels per degree, circle diameter, and maximum radius, and the largest change from the background a grating can make. It lists invalid settings and saves only valid ones. Invalid settings in `devices.json` disable *Start Session* and the display test.
-* The device checks the same ranges. A message with invalid settings is logged and dropped (see [Dashboard to Device](shared#dashboard-to-device)).
+* The device checks the same ranges. A message with invalid settings is logged and dropped (see [Dashboard to Device](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/shared/README.md#dashboard-to-device)).
 
 The display size is `kDisplayWidthCm` × `kDisplayHeightCm` (52.7 × 29.6 cm) in `grating.h`, mirrored by `DISPLAY_SIZE_CM` in `dashboard/src/lib/display.ts`. The dashboard's readouts assume 1920 pixels across (`DISPLAY_WIDTH_PX`). The device uses each display's actual output width.
 
@@ -68,7 +68,7 @@ Output levels are not gamma corrected. `brightness_percent` and `contrast` are p
 
 The carrier varies along one axis. Each frame the device computes one row (vertical bars) or column (horizontal bars) of levels on the CPU, uploads it to a texture, and stretches it across the patch with nearest-neighbor scaling. A mask texture drawn over it holds the border and background outside the circle. Both are created when the session or display test starts. If they cannot be created, `[Display] Failed to create the grating patch for <display>: <error>` is logged and the session or display test does not start. Pixels are inside the circle or border by the distance of their centers from the display's center.
 
-Only the primary display uses VSync (see [Device Architecture](device-architecture#components)). The secondary display presents without waiting for its refresh, and a drifting grating on it can tear.
+Only the primary display uses VSync (see [Device Architecture](Device-Architecture#components)). The secondary display presents without waiting for its refresh, and a drifting grating on it can tear.
 
 ## Display Test
 
@@ -76,5 +76,5 @@ Only the primary display uses VSync (see [Device Architecture](device-architectu
 
 ## Recording
 
-* The task settings file records `DISPLAY`: `settings` (the display settings), `refresh_hz`, and `geometry` with `px_per_deg`, `radius_px`, and `border_px` for each display, or `null` for a display that is not open. See [Data](data#task-settings).
-* Each grating shown is a `Stimuli` entry with `action` `grating` and the full `grating`. See [Data](data#task-data).
+* The task settings file records `DISPLAY`: `settings` (the display settings), `refresh_hz`, and `geometry` with `px_per_deg`, `radius_px`, and `border_px` for each display, or `null` for a display that is not open. See [Data](Data#task-settings).
+* Each grating shown is a `Stimuli` entry with `action` `grating` and the full `grating`. See [Data](Data#task-data).
