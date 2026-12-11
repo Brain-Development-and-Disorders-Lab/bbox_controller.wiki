@@ -1,8 +1,8 @@
-How the device runs a session, in `device/src/session/`. Writing trials is covered in [Trials](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/device/src/session/trials/README.md), the `TrialContext` interface in [trial_context.h](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/device/src/session/trial_context.h), protocol parsing in [Protocols](Protocols#device), and the files written in [Data](Data).
+How the device runs a session, in `device/src/session/`. Writing trials is covered in [Trials](../device/src/session/trials/README.md), the `TrialContext` interface in [trial_context.h](../device/src/session/trial_context.h), protocol parsing in [Protocols](protocols.md#device), and the files written in [Data](data.md).
 
 ## Session Lifecycle
 
-`Application` first checks the `session_start` message: the protocol, the display settings, and a subject that is not blank. A message that fails a check is dropped and logged as `[Networking] Invalid message`, and the running session continues. It then stops any running hardware tests and calls `SessionRunner::start()`, which:
+`Application` first checks the `session_start` message: a `dashboard_version` equal to the device's version, a `dashboard_commit`, the protocol, the display settings, and a subject that is not blank. A message that fails a check is dropped and logged as `[Networking] Invalid message`, and the running session continues. It then stops any running hardware tests and calls `SessionRunner::start()`, which:
 
 1. Stops any running session.
 2. Prepares the displays and hides the on-screen connection text. If that fails, the session is rejected.
@@ -46,7 +46,7 @@ The counters are sent in `session_state` and recorded as `NTRIALS`, `NTRIALS_COR
 
 ## Stage Trial
 
-`StageTrial` (`trials/stage_trial.cpp`) runs the protocol's [stage](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/shared/README.md#stage) for every training trial. `IntervalTrial` enters state `interval`, waits `inter_trial_interval_ms` with all outputs off and the displays blank, then completes.
+`StageTrial` (`trials/stage_trial.cpp`) runs the protocol's [stage](../shared/README.md#stage) for every training trial. `IntervalTrial` enters state `interval`, waits `inter_trial_interval_ms` with all outputs off and the displays blank, then completes.
 
 ### Stimulus
 
