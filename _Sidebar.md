@@ -2,6 +2,9 @@
 
 **Setup and Operation**
 * [[Setup and Operation]]
+* [[Dashboard Workflows]]
+* [[Statistics Plots]]
+* [[Data]]
 
 **Building and Developing**
 * [[Building and Releasing]]
@@ -13,4 +16,3 @@
 * [[Sessions and Trials]]
 * [[Stimuli]]
 * [[Protocols]]
-* [[Data]]
