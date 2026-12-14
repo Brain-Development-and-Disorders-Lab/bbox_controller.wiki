@@ -1,4 +1,4 @@
-Building the device and the dashboard from source, running them together for development, versions, checks, and publishing a release. Installing release builds is in [Setup and Operation](setup-and-operation.md).
+Building the device and the dashboard from source, running them together for development, versions, checks, and publishing a release. Installing release builds is in [Setup and Operation](Setup-and-Operation).
 
 ## Supported Platforms
 
@@ -44,7 +44,7 @@ make mac
 ./dist/mac/behavior_box_device
 ```
 
-The macOS build runs in simulation mode (see [Simulation Mode](../device/README.md#simulation-mode)).
+The macOS build runs in simulation mode (see [Simulation Mode](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/device/README.md#simulation-mode)).
 
 ### Raspberry Pi OS Trixie
 
@@ -58,7 +58,7 @@ make pi
 ./dist/pi/behavior_box_device
 ```
 
-The Pi must be prepared as in [Setup and Operation](setup-and-operation.md#1-prepare-the-pi) before the device runs.
+The Pi must be prepared as in [Setup and Operation](Setup-and-Operation#1-prepare-the-pi) before the device runs.
 
 ### Raspberry Pi OS Bookworm
 
@@ -128,7 +128,7 @@ Builds the Pi version on another computer with Docker. Run from `device/` with D
 
 | Command | Image | Output | Requirements on the Pi |
 | --- | --- | --- | --- |
-| `make pi-trixie` | `docker/trixie.dockerfile`: Debian Trixie packages | `dist/pi-trixie/` | Runtime packages from [Setup and Operation](setup-and-operation.md#1-prepare-the-pi) |
+| `make pi-trixie` | `docker/trixie.dockerfile`: Debian Trixie packages | `dist/pi-trixie/` | Runtime packages from [Setup and Operation](Setup-and-Operation#1-prepare-the-pi) |
 | `make pi-bookworm` | `docker/bookworm.dockerfile`: SDL3, SDL3_ttf, and libgpiod built from source | `dist/pi-bookworm/`, with those libraries in `lib/` | None. The executable loads the libraries from `lib/` next to it. |
 
 * Each target builds the image, then runs `make pi` in it on the mounted `device/` folder. Output files are owned by the current user.
@@ -185,7 +185,7 @@ The device in simulation mode and the dashboard run on one Mac.
 1. Build and start the device: `cd ~/bbox_controller/device && make mac && ./dist/mac/behavior_box_device`.
 2. In a second terminal: `cd ~/bbox_controller/dashboard && yarn install && yarn vite:dev`.
 3. In a third terminal: `cd ~/bbox_controller/dashboard && yarn electron:dev`.
-4. In the dashboard, click *Add Device*, keep the address `localhost` and port `8765`, and click *Add*, then *Connect*. To run a macOS release build instead, see [Simulation Mode](../device/README.md#simulation-mode).
+4. In the dashboard, click *Add Device*, keep the address `localhost` and port `8765`, and click *Add*, then *Connect*. To run a macOS release build instead, see [Simulation Mode](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/device/README.md#simulation-mode).
 
 ## Versions
 
@@ -196,9 +196,9 @@ Both versions must be updated for each release and equal the release tag without
 | Device | `kDeviceVersion` in `device/src/version.h` | Logged at startup, sent in `device_info`, recorded as `DEVICE_VERSION` in each session |
 | Dashboard | `version` in `dashboard/package.json` | Shown below the device list, sent in `session_start`, recorded as `DASHBOARD_VERSION` in each session, saved as `dashboard_version` in protocol files |
 
-A session runs only when the dashboard and device versions are equal. The dashboard disables *Start Session* when they differ, and the device rejects a `session_start` from a dashboard with a different version, or one that sends no version (v1.4.0 and earlier).
+A session runs only when the dashboard and device versions are equal. The dashboard disables *Start Session* when they differ, and the device rejects a `session_start` from a dashboard with a different version, or one that sends no version.
 
-The dashboard checks GitHub for the latest release at startup and every 6 hours. See [Dashboard Architecture](dashboard-architecture.md#versions).
+The dashboard checks GitHub for the latest release at startup and every 6 hours. See [Dashboard Architecture](Dashboard-Architecture#versions).
 
 ### Commit
 
@@ -234,4 +234,4 @@ Publishing runs `.github/workflows/release.yml`:
 3. Builds the device and runs its unit tests (`make test`) on `macos-latest` (`make mac`), and on `ubuntu-24.04-arm` for Trixie and Bookworm (`make pi-trixie` and `make pi-bookworm`, with the tests run in the same Docker image). A failing test stops that platform's package. Each is packaged as a `.tar.gz` containing the executable, `assets/`, the device README, and the licenses of the third-party code in the executable (doctest is excluded). The Bookworm package also contains `lib/`, with SDL3, SDL3_ttf, and libgpiod, and their licenses. The macOS and Trixie packages do not include SDL or libgpiod.
 4. Generates `SHA256SUMS.txt` and attaches all files to the release.
 
-The attached files are listed in the [top-level README](../README.md#getting-started).
+The attached files are listed in the [top-level README](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/README.md#getting-started).
