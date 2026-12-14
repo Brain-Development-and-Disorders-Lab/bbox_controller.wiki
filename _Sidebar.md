@@ -1,18 +1,7 @@
 **[[Home]]**
 
-**Setup and Operation**
-* [[Setup and Operation]]
-* [[Dashboard Workflows]]
-* [[Statistics Plots]]
-* [[Data]]
-
-**Building and Developing**
-* [[Building and Releasing]]
-
-**Reference**
-* [[Architecture]]
-* [[Device Architecture]]
-* [[Dashboard Architecture]]
-* [[Sessions and Trials]]
-* [[Stimuli]]
-* [[Protocols]]
+* [[Installation|Installation]]
+* [[Dashboard|Dashboard]]
+* [[Device|Device]]
+* [[Session Data|Session-Data]]
+* [[Building and Releasing|Building-and-Releasing]]
