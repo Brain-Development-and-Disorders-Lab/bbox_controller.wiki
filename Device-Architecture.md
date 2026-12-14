@@ -1,4 +1,4 @@
-The device application in `device/src/`. Both applications and their connection are in [Architecture](architecture.md). The source layout is in [device/README.md](../device/README.md#source-layout). Session running is in [Sessions and Trials](sessions-and-trials.md), storage in [Data](data.md), and messages in [shared/README.md](../shared/README.md#messages).
+The device application in `device/src/`. Both applications and their connection are in [Architecture](Architecture). The source layout is in [device/README.md](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/device/README.md#source-layout). Session running is in [Sessions and Trials](Sessions-and-Trials), storage in [Data](Data), and messages in [shared/README.md](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/shared/README.md#messages).
 
 ## Components
 
@@ -35,7 +35,7 @@ flowchart TB
 
 * `Application` owns every component and runs the main loop. `main.cpp` sets up logging and parses `[port]` before creating `Application`.
 * `Gpio` is the single interface to the box's three inputs and four outputs. It debounces inputs, pulses outputs, and logs output changes with their times. It owns a `GpioBackend`: `PiGpioBackend` (Pi build, Raspberry Pi 5 only) or `SimulatedGpioBackend` (every other build, driven by `Simulator` from the keyboard). Pin numbers are in `hardware/pins.h`.
-* `DisplayManager` draws up to two displays. The first is `Left` and the second `Right`. Only the first uses VSync. The main loop runs once per refresh of the first display. Between `startStimuli()` and `stopStimuli()` it draws the background and [gratings](stimuli.md), otherwise the device's status.
+* `DisplayManager` draws up to two displays. The first is `Left` and the second `Right`. Only the first uses VSync. The main loop runs once per refresh of the first display. Between `startStimuli()` and `stopStimuli()` it draws the background and [gratings](Stimuli), otherwise the device's status.
 * `DeviceServer` runs the WebSocket server and queues incoming messages. `DashboardSink` forwards log records to connected dashboards and keeps the last 200 for replay on connection.
 * `SessionRunner` runs a protocol's stage on repeat, alternating training and interval trials. Trials act through `TrialContext`, and `SessionWriter` records them.
 * `TestRunner` runs hardware tests, `DataSync` sends data files.
@@ -46,7 +46,7 @@ flowchart TB
 
 1. Handles SDL events: quit, window close, `Esc`, and the simulator's keys.
 2. Reads input edges with `Gpio::poll()`.
-3. Handles every command received since the last iteration. A message that fails validation is logged and dropped (see [Dashboard to Device](../shared/README.md#dashboard-to-device)).
+3. Handles every command received since the last iteration. A message that fails validation is logged and dropped (see [Dashboard to Device](https://github.com/Brain-Development-and-Disorders-Lab/bbox_controller/blob/main/shared/README.md#dashboard-to-device)).
 4. Updates hardware tests, then the active session, then any data sync.
 5. If a dashboard connected since the last iteration, sends `device_info`, `session_state`, and the session's `trial_record` messages. If the number of connected dashboards changed, updates the on-screen connection text.
 6. Sends `input_state` if any input or output changed, and after step 5.
@@ -86,4 +86,4 @@ Every input uses one debounce period, `kInputDebounce` (10 ms) in `hardware/chan
 * `Gpio::pulse()` switches an output on, and the pulse thread switches it off at the deadline, timed from the switch-on. The thread waits in steps of at most 1 ms.
 * A failed switch-off, from a pulse or from `Gpio::write()`, is retried every millisecond by the pulse thread until it succeeds. `pulsing()` stays true until then. During destruction, when the thread has stopped, it is retried in place up to 100 times.
 * `kMaxPulse` (10,000 ms) in `hardware/channels.h` is the longest output pulse. It limits hardware test durations (1 to `kMaxPulse` ms) and the stage's `valve_time_ms`. Longer values are rejected.
-* Protocol validation is in [Protocols](protocols.md#device).
+* Protocol validation is in [Protocols](Protocols#device).
